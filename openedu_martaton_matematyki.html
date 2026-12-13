@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenEDU - Maraton Matematyki / Math Marathon</title>
+    <style>
+        
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        .download-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    background: #ffa502;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #e58e26;
+}
+.download-btn:hover { 
+    background: #ff9f43; 
+}
+
+        body {
+            margin: 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #2c3e50;
+        }
+        .container {
+            background: #ffffff;
+            width: 98%;
+            max-width: 1000px;
+            border-radius: 25px;
+            padding: 25px 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+        }
+        .lang-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f1f2f6;
+        }
+        .lang-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .lang-btn {
+            padding: 8px 14px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border: 2px solid #dfe4ea;
+            border-radius: 12px;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: #1e3799;
+            color: white;
+            border-color: #1e3799;
+        }
+        .download-btn {
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            background: #ffa502;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #e58e26;
+        }
+        .download-btn:hover { background: #ff9f43; }
+        h1 {
+            margin-top: 5px;
+            font-size: 2.3rem;
+            color: #1e3799;
+        }
+        .subtitle {
+            font-size: 1.15rem;
+            color: #576574;
+            margin-bottom: 20px;
+        }
+        .setup-group {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f1f2f6;
+            border-radius: 15px;
+        }
+        .setup-group h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .choice-btn {
+            padding: 12px 22px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 3px solid #dfe4ea;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .choice-btn.active {
+            background: #1e90ff;
+            color: white;
+            border-color: #1e90ff;
+            transform: scale(1.05);
+        }
+        .start-btn {
+            margin-top: 20px;
+            padding: 18px 45px;
+            font-size: 1.7rem;
+            font-weight: bold;
+            background: #2ed573;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #218c74;
+            transition: transform 0.1s;
+        }
+        .start-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #218c74;
+        }
+        .hidden { display: none; }
+        .scoreboard {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .player-card {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            border-radius: 15px;
+            background: #f1f2f6;
+            border: 4px solid transparent;
+            transition: all 0.3s;
+        }
+        .player-card.active-turn {
+            background: #fff200;
+            border-color: #ffa502;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 165, 2, 0.3);
+        }
+        .player-name { font-size: 1.2rem; font-weight: bold; }
+        .player-score { font-size: 1.9rem; font-weight: 900; color: #1e3799; }
+        .turn-banner {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff4757;
+            margin-bottom: 10px;
+        }
+        .question-box {
+            background: #dff9fb;
+            border: 4px solid #7ed6df;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 15px 0;
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: #130f40;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        .speak-btn {
+            background: #ff9f43;
+            border: none;
+            border-radius: 50%;
+            width: 65px;
+            height: 65px;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #e58e26;
+        }
+        .answers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 18px;
+        }
+        .ans-btn {
+            padding: 22px;
+            font-size: 2.4rem;
+            font-weight: bold;
+            background: #70a1ff;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #1e90ff;
+            transition: all 0.15s;
+        }
+        .ans-btn:hover { background: #5352ed; }
+        .ans-btn.correct { background: #2ed573 !important; box-shadow: 0 6px 0 #218c74 !important; }
+        .ans-btn.wrong { background: #ff4757 !important; box-shadow: 0 6px 0 #b33939 !important; }
+        .feedback {
+            font-size: 1.6rem;
+            font-weight: bold;
+            min-height: 40px;
+            margin-top: 15px;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+        .menu-link {
+            padding: 10px 18px;
+            background: #ced6e0;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- PASEK JĘZYKÓW I POBIERANIA -->
+    <div class="lang-bar">
+        <div class="lang-buttons" id="lang-selector">
+            <button class="lang-btn active" onclick="setLanguage('pl')">🇵🇱 Polski</button>
+            <button class="lang-btn" onclick="setLanguage('en')">🇬🇧 English</button>
+            <button class="lang-btn" onclick="setLanguage('uk')">🇺🇦 Українська</button>
+            <button class="lang-btn" onclick="setLanguage('de')">🇩🇪 Deutsch</button>
+            <button class="lang-btn" onclick="setLanguage('es')">🇪🇸 Español</button>
+            <button class="lang-btn" onclick="setLanguage('fr')">🇫🇷 Français</button>
+        </div>
+        <!-- Zamień <button> na <a> z atrybutem target="_blank" (otwarcie w nowej karcie) -->
+        <a href="https://sourceforge.net" target="_blank" rel="noopener noreferrer" class="download-btn" id="btn-download">
+             💾 Pobierz Program na SourceForge!
+        </a>
+>
+    </div>
+
+    <!-- EKRAN KONFIGURACJI -->
+    <div id="setup-screen">
+        <h1 id="t-title">🏆 OpenEDU: Maraton Matematyki</h1>
+        <p class="subtitle" id="t-subtitle">Wybierz poziom i liczbę graczy lub drużyn przy tablicy</p>
+
+        <div class="setup-group">
+            <h3 id="t-lvl-header">1. Poziom trudności:</h3>
+            <div class="btn-group" id="level-group">
+                <button class="choice-btn active" data-val="1" id="t-lvl-1">Klasa 1 (do 20)</button>
+                <button class="choice-btn" data-val="2" id="t-lvl-2">Klasa 2 (do 100)</button>
+                <button class="choice-btn" data-val="3" id="t-lvl-3">Klasa 3 (mnożenie)</button>
+            </div>
+        </div>
+
+        <div class="setup-group">
+            <h3 id="t-players-header">2. Liczba graczy / drużyn:</h3>
+            <div class="btn-group" id="players-group">
+                <button class="choice-btn active" data-val="1" id="t-p1">1 Gracz</button>
+                <button class="choice-btn" data-val="2" id="t-p2">2 Graczy</button>
+                <button class="choice-btn" data-val="3" id="t-p3">3 Graczy</button>
+                <button class="choice-btn" data-val="4" id="t-p4">4 Graczy</button>
+            </div>
+        </div>
+
+        <div class="setup-group">
+            <h3 id="t-rounds-header">3. Liczba rund (pytań na gracza):</h3>
+            <div class="btn-group" id="rounds-group">
+                <button class="choice-btn active" data-val="5" id="t-r5">5 rund</button>
+                <button class="choice-btn" data-val="10" id="t-r10">10 rund</button>
+                <button class="choice-btn" data-val="15" id="t-r15">15 rund</button>
+            </div>
+        </div>
+
+        <button class="start-btn" id="t-start" onclick="startGame()">START MARATONU 🚀</button>
+    </div>
+
+    <!-- EKRAN GRY -->
+    <div id="game-screen" class="hidden">
+        <div class="top-bar">
+            <button class="menu-link" id="t-settings" onclick="resetToSetup()">⬅ Ustawienia</button>
+            <div id="round-info" style="font-weight: bold; font-size: 1.2rem;">Runda 1 / 5</div>
+            <button class="menu-link" id="t-home" onclick="window.location.href='index.html'">🏠 Menu główne</button>
+        </div>
+
+        <div class="scoreboard" id="scoreboard"></div>
+        <div class="turn-banner" id="turn-banner">Kolej: Gracz 1</div>
+
+        <div class="question-box">
+            <span id="question-text">5 + 7 = ?</span>
+            <button class="speak-btn" onclick="speakQuestion()" title="Przeczytaj działanie">🔊</button>
+        </div>
+
+        <div class="answers-grid" id="answers-grid"></div>
+        <div class="feedback" id="feedback"></div>
+    </div>
+
+    <!-- EKRAN PODSUMOWANIA -->
+    <div id="end-screen" class="hidden">
+        <h1 id="t-end-title">🎉 Koniec Maratonu!</h1>
+        <div id="final-results" style="font-size: 1.6rem; margin: 30px 0;"></div>
+        <button class="start-btn" id="t-play-again" onclick="resetToSetup()">Zagraj jeszcze raz 🔄</button>
+    </div>
+</div>
+
+<script>
+    const translations = {
+        pl: {
+            ttsLang: 'pl-PL',
+            download: '💾 Pobierz Program na Sourceforge!',
+            title: '🏆 OpenEDU: Maraton Matematyki',
+            subtitle: 'Wybierz poziom i liczbę graczy lub drużyn przy tablicy',
+            lvlHeader: '1. Poziom trudności:',
+            lvl1: 'Klasa 1 (do 20)',
+            lvl2: 'Klasa 2 (do 100)',
+            lvl3: 'Klasa 3 (mnożenie)',
+            playersHeader: '2. Liczba graczy / drużyn:',
+            p1: '1 Gracz', p2: '2 Graczy', p3: '3 Graczy', p4: '4 Graczy',
+            roundsHeader: '3. Liczba rund (pytań na gracza):',
+            r5: '5 rund', r10: '10 rund', r15: '15 rund',
+            start: 'START MARATONU 🚀',
+            settings: '⬅ Ustawienia',
+            home: '🏠 Menu główne',
+            round: 'Runda',
+            player: 'Gracz',
+            pts: 'pkt',
+            turn: 'Kolej:',
+            qAdd: (a, b) => `Ile to jest ${a} dodać ${b}?`,
+            qSub: (a, b) => `Ile to jest ${a} odjąć ${b}?`,
+            qMul: (a, b) => `Ile to jest ${a} razy ${b}?`,
+            correctMsg: '🌟 Brawo! Poprawna odpowiedź (+10 pkt)',
+            correctSpeech: 'Brawo! Świetnie!',
+            wrongMsg: (ans) => `❌ Niestety! Poprawny wynik to ${ans}`,
+            wrongSpeech: (ans) => `Niestety, poprawny wynik to ${ans}`,
+            endTitle: '🎉 Koniec Maratonu!',
+            pointsWord: 'punktów',
+            draw: (list) => `Remis! Zwyciężają: ${list}!`,
+            winner: (w) => `Zwycięża ${w}! Gratulacje!`,
+            endSpeech: (txt) => `Koniec maratonu! ${txt}`,
+            playAgain: 'Zagraj jeszcze raz 🔄'
+        },
+        en: {
+            ttsLang: 'en-US',
+            download: '💾 Download Software on Sourceforge!',
+            title: '🏆 OpenEDU: Math Marathon',
+            subtitle: 'Choose difficulty level and number of players or teams',
+            lvlHeader: '1. Difficulty level:',
+            lvl1: 'Grade 1 (up to 20)',
+            lvl2: 'Grade 2 (up to 100)',
+            lvl3: 'Grade 3 (multiplication)',
+            playersHeader: '2. Number of players / teams:',
+            p1: '1 Player', p2: '2 Players', p3: '3 Players', p4: '4 Players',
+            roundsHeader: '3. Number of rounds (questions per player):',
+            r5: '5 rounds', r10: '10 rounds', r15: '15 rounds',
+            start: 'START MARATHON 🚀',
+            settings: '⬅ Settings',
+            home: '🏠 Main Menu',
+            round: 'Round',
+            player: 'Player',
+            pts: 'pts',
+            turn: 'Turn:',
+            qAdd: (a, b) => `What is ${a} plus ${b}?`,
+            qSub: (a, b) => `What is ${a} minus ${b}?`,
+            qMul: (a, b) => `What is ${a} times ${b}?`,
+            correctMsg: '🌟 Awesome! Correct answer (+10 pts)',
+            correctSpeech: 'Awesome! Great job!',
+            wrongMsg: (ans) => `❌ Oops! The correct answer is ${ans}`,
+            wrongSpeech: (ans) => `Oops, the correct answer is ${ans}`,
+            endTitle: '🎉 Marathon Finished!',
+            pointsWord: 'points',
+            draw: (list) => `It's a tie! Winners: ${list}!`,
+            winner: (w) => `${w} wins! Congratulations!`,
+            endSpeech: (txt) => `Marathon finished! ${txt}`,
+            playAgain: 'Play Again 🔄'
+        },
+        uk: {
+            ttsLang: 'uk-UA',
+            download: '💾 Завантажте програму на Sourceforge!',
+            title: '🏆 OpenEDU: Математичний Марафон',
+            subtitle: 'Оберіть рівень та кількість гравців або команд',
+            lvlHeader: '1. Рівень складності:',
+            lvl1: '1 клас (до 20)',
+            lvl2: '2 клас (до 100)',
+            lvl3: '3 клас (множення)',
+            playersHeader: '2. Кількість гравців / команд:',
+            p1: '1 Гравець', p2: '2 Гравці', p3: '3 Гравці', p4: '4 Гравці',
+            roundsHeader: '3. Кількість раундів (питань на гравця):',
+            r5: '5 раундів', r10: '10 раундів', r15: '15 раундів',
+            start: 'ПОЧАТИ МАРАФОН 🚀',
+            settings: '⬅ Налаштування',
+            home: '🏠 Головне меню',
+            round: 'Раунд',
+            player: 'Гравець',
+            pts: 'балів',
+            turn: 'Черга:',
+            qAdd: (a, b) => `Скільки буде ${a} додати ${b}?`,
+            qSub: (a, b) => `Скільки буде ${a} відняти ${b}?`,
+            qMul: (a, b) => `Скільки буде ${a} помножити на ${b}?`,
+            correctMsg: '🌟 Молодець! Правильна відповідь (+10 балів)',
+            correctSpeech: 'Молодець! Чудово!',
+            wrongMsg: (ans) => `❌ На жаль! Правильна відповідь: ${ans}`,
+            wrongSpeech: (ans) => `На жаль, правильна відповідь ${ans}`,
+            endTitle: '🎉 Кінець Марафону!',
+            pointsWord: 'балів',
+            draw: (list) => `Нічия! Переможці: ${list}!`,
+            winner: (w) => `Перемагає ${w}! Вітаємо!`,
+            endSpeech: (txt) => `Кінець марафону! ${txt}`,
+            playAgain: 'Грати ще раз 🔄'
+        },
+        de: {
+            ttsLang: 'de-DE',
+            download: '💾 Lade das Programm von SourceForge herunter!',
+            title: '🏆 OpenEDU: Mathe-Marathon',
+            subtitle: 'Wähle Schwierigkeitsgrad und Anzahl der Spieler oder Teams',
+            lvlHeader: '1. Schwierigkeitsgrad:',
+            lvl1: 'Klasse 1 (bis 20)',
+            lvl2: 'Klasse 2 (bis 100)',
+            lvl3: 'Klasse 3 (Multiplikation)',
+            playersHeader: '2. Anzahl der Spieler / Teams:',
+            p1: '1 Spieler', p2: '2 Spieler', p3: '3 Spieler', p4: '4 Spieler',
+            roundsHeader: '3. Anzahl der Runden (Fragen pro Spieler):',
+            r5: '5 Runden', r10: '10 Runden', r15: '15 Runden',
+            start: 'MARATHON STARTEN 🚀',
+            settings: '⬅ Einstellungen',
+            home: '🏠 Hauptmenü',
+            round: 'Runde',
+            player: 'Spieler',
+            pts: 'Pkt',
+            turn: 'Am Zug:',
+            qAdd: (a, b) => `Was ist ${a} plus ${b}?`,
+            qSub: (a, b) => `Was ist ${a} minus ${b}?`,
+            qMul: (a, b) => `Was ist ${a} mal ${b}?`,
+            correctMsg: '🌟 Super! Richtige Antwort (+10 Pkt)',
+            correctSpeech: 'Super! Sehr gut!',
+            wrongMsg: (ans) => `❌ Leider falsch! Das richtige Ergebnis ist ${ans}`,
+            wrongSpeech: (ans) => `Leider falsch, das richtige Ergebnis ist ${ans}`,
+            endTitle: '🎉 Marathon beendet!',
+            pointsWord: 'Punkte',
+            draw: (list) => `Unentschieden! Gewinner: ${list}!`,
+            winner: (w) => `${w} gewinnt! Herzlichen Glückwunsch!`,
+            endSpeech: (txt) => `Marathon beendet! ${txt}`,
+            playAgain: 'Nochmal spielen 🔄'
+        },
+        es: {
+            ttsLang: 'es-ES',
+            download: '💾 ¡Descarga el programa en Sourceforge!',
+            title: '🏆 OpenEDU: Maratón de Matemáticas',
+            subtitle: 'Elige el nivel y el número de jugadores o equipos',
+            lvlHeader: '1. Nivel de dificultad:',
+            lvl1: 'Grado 1 (hasta 20)',
+            lvl2: 'Grado 2 (hasta 100)',
+            lvl3: 'Grado 3 (multiplicación)',
+            playersHeader: '2. Número de jugadores / equipos:',
+            p1: '1 Jugador', p2: '2 Jugadores', p3: '3 Jugadores', p4: '4 Jugadores',
+            roundsHeader: '3. Número de rondas (preguntas por jugador):',
+            r5: '5 rondas', r10: '10 rondas', r15: '15 rondas',
+            start: 'EMPEZAR MARATÓN 🚀',
+            settings: '⬅ Ajustes',
+            home: '🏠 Menú principal',
+            round: 'Ronda',
+            player: 'Jugador',
+            pts: 'pts',
+            turn: 'Turno:',
+            qAdd: (a, b) => `¿Cuánto es ${a} más ${b}?`,
+            qSub: (a, b) => `¿Cuánto es ${a} menos ${b}?`,
+            qMul: (a, b) => `¿Cuánto es ${a} por ${b}?`,
+            correctMsg: '🌟 ¡Bravo! Respuesta correcta (+10 pts)',
+            correctSpeech: '¡Bravo! ¡Excelente!',
+            wrongMsg: (ans) => `❌ ¡Vaya! La respuesta correcta es ${ans}`,
+            wrongSpeech: (ans) => `La respuesta correcta es ${ans}`,
+            endTitle: '🎉 ¡Fin del Maratón!',
+            pointsWord: 'puntos',
+            draw: (list) => `¡Empate! Ganadores: ${list}!`,
+            winner: (w) => `¡Gana ${w}! ¡Felicidades!`,
+            endSpeech: (txt) => `¡Fin del maratón! ${txt}`,
+            playAgain: 'Jugar de nuevo 🔄'
+        },
+        fr: {
+            ttsLang: 'fr-FR',
+            download: 'Téléchargez le programme sur Sourceforge!',
+            title: '🏆 OpenEDU : Marathon des Maths',
+            subtitle: 'Choisissez le niveau et le nombre de joueurs ou équipes',
+            lvlHeader: '1. Niveau de difficulté :',
+            lvl1: 'Niveau 1 (jusqu’à 20)',
+            lvl2: 'Niveau 2 (jusqu’à 100)',
+            lvl3: 'Niveau 3 (multiplication)',
+            playersHeader: '2. Nombre de joueurs / équipes :',
+            p1: '1 Joueur', p2: '2 Joueurs', p3: '3 Joueurs', p4: '4 Joueurs',
+            roundsHeader: '3. Nombre de manches (questions par joueur) :',
+            r5: '5 manches', r10: '10 manches', r15: '15 manches',
+            start: 'LANCER LE MARATHON 🚀',
+            settings: '⬅ Paramètres',
+            home: '🏠 Menu principal',
+            round: 'Manche',
+            player: 'Joueur',
+            pts: 'pts',
+            turn: 'Tour :',
+            qAdd: (a, b) => `Combien font ${a} plus ${b} ?`,
+            qSub: (a, b) => `Combien font ${a} moins ${b} ?`,
+            qMul: (a, b) => `Combien font ${a} fois ${b} ?`,
+            correctMsg: '🌟 Bravo ! Bonne réponse (+10 pts)',
+            correctSpeech: 'Bravo ! Très bien !',
+            wrongMsg: (ans) => `❌ Dommage ! La bonne réponse est ${ans}`,
+            wrongSpeech: (ans) => `Dommage, la bonne réponse est ${ans}`,
+            endTitle: '🎉 Fin du Marathon !',
+            pointsWord: 'points',
+            draw: (list) => `Égalité ! Gagnants : ${list} !`,
+            winner: (w) => `${w} gagne ! Félicitations !`,
+            endSpeech: (txt) => `Fin du marathon ! ${txt}`,
+            playAgain: 'Rejouer 🔄'
+        }
+    };
+
+    let currentLang = 'pl';
+    let level = 1;
+    let numPlayers = 1;
+    let totalRounds = 5;
+    let currentRound = 1;
+    let currentPlayer = 0;
+    let scores = [];
+    let currentAnswer = 0;
+    let spokenQuestion = "";
+    let canAnswer = true;
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        const t = translations[lang];
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('onclick').includes(`'${lang}'`));
+        });
+
+        document.getElementById('btn-download').innerText = t.download;
+        document.getElementById('t-title').innerText = t.title;
+        document.getElementById('t-subtitle').innerText = t.subtitle;
+        document.getElementById('t-lvl-header').innerText = t.lvlHeader;
+        document.getElementById('t-lvl-1').innerText = t.lvl1;
+        document.getElementById('t-lvl-2').innerText = t.lvl2;
+        document.getElementById('t-lvl-3').innerText = t.lvl3;
+        document.getElementById('t-players-header').innerText = t.playersHeader;
+        document.getElementById('t-p1').innerText = t.p1;
+        document.getElementById('t-p2').innerText = t.p2;
+        document.getElementById('t-p3').innerText = t.p3;
+        document.getElementById('t-p4').innerText = t.p4;
+        document.getElementById('t-rounds-header').innerText = t.roundsHeader;
+        document.getElementById('t-r5').innerText = t.r5;
+        document.getElementById('t-r10').innerText = t.r10;
+        document.getElementById('t-r15').innerText = t.r15;
+        document.getElementById('t-start').innerText = t.start;
+        document.getElementById('t-settings').innerText = t.settings;
+        document.getElementById('t-home').innerText = t.home;
+        document.getElementById('t-end-title').innerText = t.endTitle;
+        document.getElementById('t-play-again').innerText = t.playAgain;
+
+        if (!document.getElementById('game-screen').classList.contains('hidden')) {
+            document.getElementById('round-info').innerText = `${t.round} ${currentRound} / ${totalRounds}`;
+            document.getElementById('turn-banner').innerText = `${t.turn} ${t.player} ${currentPlayer + 1}`;
+            renderScoreboard();
+        }
+    }
+
+    function downloadOffline() {
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `openedu_martaton_matematyki_${currentLang}.html`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    document.querySelectorAll('.btn-group').forEach(group => {
+        group.addEventListener('click', e => {
+            if (e.target.classList.contains('choice-btn')) {
+                group.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                const val = parseInt(e.target.dataset.val);
+                if (group.id === 'level-group') level = val;
+                if (group.id === 'players-group') numPlayers = val;
+                if (group.id === 'rounds-group') totalRounds = val;
+            }
+        });
+    });
+
+    function speak(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = translations[currentLang].ttsLang;
+        msg.rate = 0.95;
+        window.speechSynthesis.speak(msg);
+    }
+
+    function speakQuestion() {
+        speak(spokenQuestion);
+    }
+
+    function startGame() {
+        scores = new Array(numPlayers).fill(0);
+        currentRound = 1;
+        currentPlayer = 0;
+
+        document.getElementById('setup-screen').classList.add('hidden');
+        document.getElementById('end-screen').classList.add('hidden');
+        document.getElementById('game-screen').classList.remove('hidden');
+
+        renderScoreboard();
+        nextTurn();
+    }
+
+    function renderScoreboard() {
+        const t = translations[currentLang];
+        const sb = document.getElementById('scoreboard');
+        sb.innerHTML = '';
+        for (let i = 0; i < numPlayers; i++) {
+            const card = document.createElement('div');
+            card.className = 'player-card' + (i === currentPlayer ? ' active-turn' : '');
+            card.innerHTML = `<div class="player-name">${t.player} ${i + 1}</div><div class="player-score">${scores[i]} ${t.pts}</div>`;
+            sb.appendChild(card);
+        }
+    }
+
+    function generateQuestion() {
+        const t = translations[currentLang];
+        let a, b, op, text, speech;
+
+        if (level === 1) {
+            op = Math.random() > 0.5 ? '+' : '-';
+            if (op === '+') {
+                a = Math.floor(Math.random() * 11);
+                b = Math.floor(Math.random() * (21 - a));
+                currentAnswer = a + b;
+                speech = t.qAdd(a, b);
+            } else {
+                a = Math.floor(Math.random() * 20) + 1;
+                b = Math.floor(Math.random() * (a + 1));
+                currentAnswer = a - b;
+                speech = t.qSub(a, b);
+            }
+            text = `${a} ${op} ${b} = ?`;
+        } else if (level === 2) {
+            op = Math.random() > 0.5 ? '+' : '-';
+            if (op === '+') {
+                a = Math.floor(Math.random() * 60) + 10;
+                b = Math.floor(Math.random() * (100 - a));
+                currentAnswer = a + b;
+                speech = t.qAdd(a, b);
+            } else {
+                a = Math.floor(Math.random() * 80) + 20;
+                b = Math.floor(Math.random() * a);
+                currentAnswer = a - b;
+                speech = t.qSub(a, b);
+            }
+            text = `${a} ${op} ${b} = ?`;
+        } else {
+            a = Math.floor(Math.random() * 9) + 2;
+            b = Math.floor(Math.random() * 9) + 2;
+            currentAnswer = a * b;
+            text = `${a} · ${b} = ?`;
+            speech = t.qMul(a, b);
+        }
+
+        document.getElementById('question-text').innerText = text;
+        spokenQuestion = speech;
+        generateAnswers(currentAnswer);
+    }
+
+    function generateAnswers(correct) {
+        let options = new Set([correct]);
+        while (options.size < 4) {
+            let offset = Math.floor(Math.random() * 11) - 5;
+            let fake = correct + offset;
+            if (fake >= 0 && fake !== correct) {
+                options.add(fake);
+            }
+        }
+
+        let shuffled = Array.from(options).sort(() => Math.random() - 0.5);
+        const grid = document.getElementById('answers-grid');
+        grid.innerHTML = '';
+
+        shuffled.forEach(val => {
+            const btn = document.createElement('button');
+            btn.className = 'ans-btn';
+            btn.innerText = val;
+            btn.onclick = () => checkAnswer(val, btn);
+            grid.appendChild(btn);
+        });
+    }
+
+    function nextTurn() {
+        const t = translations[currentLang];
+        canAnswer = true;
+        document.getElementById('feedback').innerText = '';
+        document.getElementById('round-info').innerText = `${t.round} ${currentRound} / ${totalRounds}`;
+        document.getElementById('turn-banner').innerText = `${t.turn} ${t.player} ${currentPlayer + 1}`;
+        renderScoreboard();
+        generateQuestion();
+
+        if (numPlayers > 1) {
+            speak(`${t.player} ${currentPlayer + 1}. ${spokenQuestion}`);
+        } else {
+            speak(spokenQuestion);
+        }
+    }
+
+    function checkAnswer(selected, btnElement) {
+        if (!canAnswer) return;
+        canAnswer = false;
+
+        const t = translations[currentLang];
+        const feedback = document.getElementById('feedback');
+
+        if (selected === currentAnswer) {
+            btnElement.classList.add('correct');
+            scores[currentPlayer] += 10;
+            feedback.style.color = '#2ed573';
+            feedback.innerText = t.correctMsg;
+            speak(t.correctSpeech);
+        } else {
+            btnElement.classList.add('wrong');
+            feedback.style.color = '#ff4757';
+            feedback.innerText = t.wrongMsg(currentAnswer);
+            speak(t.wrongSpeech(currentAnswer));
+            document.querySelectorAll('.ans-btn').forEach(b => {
+                if (parseInt(b.innerText) === currentAnswer) b.classList.add('correct');
+            });
+        }
+
+        renderScoreboard();
+
+        setTimeout(() => {
+            currentPlayer++;
+            if (currentPlayer >= numPlayers) {
+                currentPlayer = 0;
+                currentRound++;
+            }
+
+            if (currentRound > totalRounds) {
+                endGame();
+            } else {
+                nextTurn();
+            }
+        }, 2200);
+    }
+
+    function endGame() {
+        const t = translations[currentLang];
+        document.getElementById('game-screen').classList.add('hidden');
+        document.getElementById('end-screen').classList.remove('hidden');
+
+        let html = '';
+        let maxScore = Math.max(...scores);
+        let winners = [];
+
+        for (let i = 0; i < numPlayers; i++) {
+            html += `<p><strong>${t.player} ${i + 1}:</strong> ${scores[i]} ${t.pointsWord}</p>`;
+            if (scores[i] === maxScore) winners.push(`${t.player} ${i + 1}`);
+        }
+
+        const winText = winners.length > 1
+            ? t.draw(winners.join(' & '))
+            : t.winner(winners[0]);
+
+        html += `<h2 style="color: #ff9f43;">🏆 ${winText}</h2>`;
+        document.getElementById('final-results').innerHTML = html;
+        speak(t.endSpeech(winText));
+    }
+
+    function resetToSetup() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        document.getElementById('game-screen').classList.add('hidden');
+        document.getElementById('end-screen').classList.add('hidden');
+        document.getElementById('setup-screen').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
